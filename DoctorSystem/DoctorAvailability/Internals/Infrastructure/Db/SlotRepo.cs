@@ -21,7 +21,7 @@ public class SlotRepo : ISlotRepo
 
     public async Task<SlotDto> GetById(Guid id)
     {
-        return await dbContext.Slots.Where(s => s.Id == id).Select(Mapper.SlotToSlotDto()).FirstOrDefaultAsync();
+         return await dbContext.Slots.Where(s => s.Id == id).Select(Mapper.SlotToSlotDto()).FirstOrDefaultAsync();  
     }
 
     public async Task SaveChanges()

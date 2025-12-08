@@ -1,13 +1,12 @@
 ﻿using DoctorSystem.Shared.Interfaces;
 
-namespace DoctorSystem.DoctorAvailability.Internals.Application.Rqt
+namespace DoctorSystem.DoctorAvailability.Internals.Application.Rqt;
+
+public class ShowSlotRqt:IRqt
 {
-    public class ShowSlotRqt:IRqt
+    public Guid Id {  get; }
+    public ShowSlotRqt(Guid id)
     {
-        public Guid Id {  get; }
-        public ShowSlotRqt(Guid id)
-        {
-            Id = id;
-        }
+        Id = id;
     }
 }

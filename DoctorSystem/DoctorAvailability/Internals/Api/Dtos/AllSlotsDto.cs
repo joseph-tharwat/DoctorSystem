@@ -1,13 +1,12 @@
 ﻿using DoctorSystem.Shared.Result;
 
-namespace DoctorSystem.DoctorAvailability.Internals.Api.Dtos
+namespace DoctorSystem.DoctorAvailability.Internals.Api.Dtos;
+
+public class AllSlotsDto:IRes
 {
-    public class AllSlotsDto:IRes
+    public List<SlotDto> Slots { get; }
+    public AllSlotsDto(List<SlotDto> slots)
     {
-        public List<SlotDto> Slots { get; set; }
-        public AllSlotsDto(List<SlotDto> slots)
-        {
-            Slots = slots;
-        }
+        Slots = slots;
     }
 }

@@ -1,8 +1,7 @@
 ﻿using DoctorSystem.Shared.Interfaces;
 
-namespace DoctorSystem.DoctorAvailability.Internals.Application.Rqt
+namespace DoctorSystem.DoctorAvailability.Internals.Application.Rqt;
+
+public class ShowAllSlotsRqt:IRqt
 {
-    public class ShowAllSlotsRqt:IRqt
-    {
-    }
 }

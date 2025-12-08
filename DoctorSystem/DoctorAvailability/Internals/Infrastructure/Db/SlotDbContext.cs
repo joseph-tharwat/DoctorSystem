@@ -5,7 +5,7 @@ namespace DoctorSystem.DoctorAvailability.Internals.Infrastructure.Db;
 
 public class SlotDbContext: DbContext
 {
-    public DbSet<Slot> Slots { get; set; }
+    public DbSet<Slot> Slots { get; private set; }
     
     public SlotDbContext(DbContextOptions<SlotDbContext> options):base(options)
     {

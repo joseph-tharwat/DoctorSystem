@@ -1,17 +1,16 @@
 ﻿using DoctorSystem.Shared.Result;
 
-namespace DoctorSystem.DoctorAvailability.Internals.Api.Dtos
+namespace DoctorSystem.DoctorAvailability.Internals.Api.Dtos;
+
+public class SlotDto:IRes
 {
-    public class SlotDto:IRes
+    public Guid Id { get; }
+    public DateTime Date {  get; }
+    public bool IsReserved { get; }
+    public SlotDto(Guid id, DateTime date, bool isReserved)
     {
-        public Guid Id { get; set; }
-        public DateTime Date {  get; set; }
-        public bool IsReserved { get; set; }
-        public SlotDto(Guid id, DateTime date, bool isReserved)
-        {
-            Id = id;
-            Date = date;
-            IsReserved = isReserved;    
-        }
+        Id = id;
+        Date = date;
+        IsReserved = isReserved;    
     }
 }

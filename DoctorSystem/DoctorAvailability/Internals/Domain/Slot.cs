@@ -1,4 +1,6 @@
-﻿namespace DoctorSystem.DoctorAvailability.Internals.Domain;
+﻿using DoctorSystem.Shared.Result;
+
+namespace DoctorSystem.DoctorAvailability.Internals.Domain;
 
 public class Slot
 {
@@ -15,8 +17,12 @@ public class Slot
         IsReserved = false;
         IsDeleted = false;
     }
-    public static Slot Create(DateTime date)
+    public static Res<Slot> Create(DateTime date)
     {
-        return new Slot(date);
+        if (date <= DateTime.Now)
+        {
+            Res<Slot>.Failure(ErrorNotes.DateIsInThePast);
+        }
+        return Res<Slot>.Success(new Slot(date));
     }
 }

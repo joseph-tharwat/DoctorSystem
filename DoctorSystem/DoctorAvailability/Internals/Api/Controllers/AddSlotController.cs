@@ -4,33 +4,32 @@ using DoctorSystem.Shared.Interfaces;
 using DoctorSystem.Shared.Result;
 using Microsoft.AspNetCore.Mvc;
 
-namespace DoctorSystem.DoctorAvailability.Internals.Api.Controllers
+namespace DoctorSystem.DoctorAvailability.Internals.Api.Controllers;
+
+[Route("api/[action]")]
+[ApiController]
+public class AddSlotController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class AddSlotController : ControllerBase
+    private readonly ICmdHandler<AddSlotCmd> handler;
+
+    public AddSlotController(ICmdHandler<AddSlotCmd> handler)
     {
-        private readonly ICmdHandler<AddSlotCmd> handler;
+        this.handler = handler;
+    }
 
-        public AddSlotController(ICmdHandler<AddSlotCmd> handler)
+    [HttpPost]
+    public async Task<IActionResult> Slot(DateTime date)
+    {
+        try
         {
-            this.handler = handler;
+            AddSlotCmd cmd = Mapper.ToAddSlotCmd(date);
+            Res result = await handler.Handle(cmd);
+            return StatusCode(result.ToStatusCode(), result);
         }
-
-        [HttpPost]
-        public async Task<IActionResult> Slot(DateTime date)
+        catch
         {
-            try
-            {
-                AddSlotCmd cmd = Mapper.ToAddSlotCmd(date);
-                Res result = await handler.Handle(cmd);
-                return StatusCode(result.ToStatusCode(), result);
-            }
-            catch
-            {
-                var res = Res.InternalError();
-                return StatusCode(res.ToStatusCode(), res);
-            }
+            var res = Res.InternalError();
+            return StatusCode(res.ToStatusCode(), res);
         }
     }
 }
