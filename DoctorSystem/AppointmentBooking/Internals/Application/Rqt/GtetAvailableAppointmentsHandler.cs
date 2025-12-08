@@ -1,0 +1,23 @@
+﻿using DoctorSystem.AppointmentBooking.Internals.Api.Dtos;
+using DoctorSystem.DoctorAvailability.Shared;
+using DoctorSystem.Shared.Interfaces;
+using DoctorSystem.Shared.Result;
+
+namespace DoctorSystem.AppointmentBooking.Internals.Application.Rqt;
+
+public class GtetAvailableAppointmentsHandler : IRqtHandler<GetAvailableAppointmentsRqt, AllAvailableAppointmentsDto>
+{
+    private readonly IAppointmentGetway appointmentGetway;
+
+    public GtetAvailableAppointmentsHandler(IAppointmentGetway appointmentGetway)
+    {
+        this.appointmentGetway = appointmentGetway;
+    }
+    public async Task<Res<AllAvailableAppointmentsDto>> Handle(GetAvailableAppointmentsRqt rqt)
+    {
+        List<SlotExt> appintmentsExt = await appointmentGetway.GetAvailableAppointments();
+        List<AvailableAppointmentDto> listDto = appintmentsExt.Select(Mapper.SlotExtToAvailableAppointmentDto().Compile()).ToList();
+        AllAvailableAppointmentsDto result = new AllAvailableAppointmentsDto(listDto);
+        return Res<AllAvailableAppointmentsDto>.Success(result);
+    }
+}
