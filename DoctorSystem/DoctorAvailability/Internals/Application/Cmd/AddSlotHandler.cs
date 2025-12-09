@@ -16,16 +16,10 @@ public class AddSlotHandler : ICmdHandler<AddSlotCmd>
     public async Task<Res> Handle(AddSlotCmd cmd)
     {
         Res<Slot> slot = Slot.Create(cmd.Date);
-        try
-        {
-            await repo.AddSlot(slot.Data);
-            await repo.SaveChanges();
-            return Res.Success();
-        }
-        catch (Exception ex)
-        {
-            return Res.Failure(ErrorNotes.InternalError);
-        }
-    
+        
+        await repo.AddSlot(slot.Data);
+        await repo.SaveChanges();
+
+        return Res.Success();
     }
 }

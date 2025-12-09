@@ -17,19 +17,13 @@ public class ShowAllSlotsHandler : IRqtHandler<ShowAllSlotsRqt, AllSlotsDto>
 
     public async Task<Res<AllSlotsDto>> Handle(ShowAllSlotsRqt rqt)
     {
-        try
+        AllSlotsDto slotsDto = await repo.GetSlots();
+        if (slotsDto.Slots.Count == 0)
         {
-            AllSlotsDto slotsDto = await repo.GetSlots();
-            if (slotsDto.Slots.Count == 0)
-            {
-                return Res<AllSlotsDto>.Failure(ErrorNotes.SlotNotExist);
-            }
+            return Res<AllSlotsDto>.Failure(ErrorNotes.SlotNotExist);
+        }
 
-            return Res<AllSlotsDto>.Success(slotsDto);
-        }
-        catch
-        {
-            return Res<AllSlotsDto>.InternalError();
-        }
+        return Res<AllSlotsDto>.Success(slotsDto);
+        
     }
 }

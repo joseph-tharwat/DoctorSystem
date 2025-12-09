@@ -22,7 +22,6 @@
 
   <ItemGroup>
     <Folder Include="AppointmentBooking\Shared\" />
-    <Folder Include="DoctorAppointmentManagement\" />
     <Folder Include="DoctorAvailability\Internals\Infrastructure\Db\Migrations\" />
     <Folder Include="PatientManagement\Shared\" />
   </ItemGroup>

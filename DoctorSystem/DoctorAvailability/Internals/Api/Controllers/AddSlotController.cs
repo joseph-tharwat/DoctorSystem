@@ -20,16 +20,8 @@ public class AddSlotController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Slot(DateTime date)
     {
-        try
-        {
-            AddSlotCmd cmd = Mapper.ToAddSlotCmd(date);
-            Res result = await handler.Handle(cmd);
-            return StatusCode(result.ToStatusCode(), result);
-        }
-        catch
-        {
-            var res = Res.InternalError();
-            return StatusCode(res.ToStatusCode(), res);
-        }
+        AddSlotCmd cmd = Mapper.ToAddSlotCmd(date);
+        Res result = await handler.Handle(cmd);
+        return StatusCode(result.ToStatusCode(), result);
     }
 }

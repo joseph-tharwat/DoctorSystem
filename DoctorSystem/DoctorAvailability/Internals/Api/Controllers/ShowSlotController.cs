@@ -21,16 +21,8 @@ public class ShowSlotController : ControllerBase
     [HttpGet("{slotId}")]
     public async Task<IActionResult> Slots(Guid slotId)
     {
-        try
-        {
-            ShowSlotRqt rqt = Mapper.ToShowSlotRqt(slotId);
-            Res<SlotDto> result = await handler.Handle(rqt);
-            return StatusCode(result.ToStatusCode(), result);
-        }
-        catch 
-        {
-            var res = Res.InternalError();
-            return StatusCode(res.ToStatusCode(), res);
-        }
+        ShowSlotRqt rqt = Mapper.ToShowSlotRqt(slotId);
+        Res<SlotDto> result = await handler.Handle(rqt);
+        return StatusCode(result.ToStatusCode(), result);
     }
 }

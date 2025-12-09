@@ -16,21 +16,13 @@ public class GtetAvailableAppointmentsHandler : IRqtHandler<GetAvailableAppointm
     }
     public async Task<Res<AllAvailableAppointmentsDto>> Handle(GetAvailableAppointmentsRqt rqt)
     {
-        try
+        List<SlotExt> appintmentsExt = await appointmentGetway.GetAvailableAppointments();
+        if(appintmentsExt.Count==0)
         {
-            List<SlotExt> appintmentsExt = await appointmentGetway.GetAvailableAppointments();
-            if(appintmentsExt.Count==0)
-            {
-                return Res<AllAvailableAppointmentsDto>.Failure(ErrorNotes.NoAvailableAppointmentsFound);
-            }
-            List<AvailableAppointmentDto> listDto = appintmentsExt.Select(Mapper.SlotExtToAvailableAppointmentDto().Compile()).ToList();
-            AllAvailableAppointmentsDto result = new AllAvailableAppointmentsDto(listDto);
-            return Res<AllAvailableAppointmentsDto>.Success(result);
+            return Res<AllAvailableAppointmentsDto>.Failure(ErrorNotes.NoAvailableAppointmentsFound);
         }
-        catch
-        {
-            return Res<AllAvailableAppointmentsDto>.InternalError();
-        }
-        
+        List<AvailableAppointmentDto> listDto = appintmentsExt.Select(Mapper.SlotExtToAvailableAppointmentDto().Compile()).ToList();
+        AllAvailableAppointmentsDto result = new AllAvailableAppointmentsDto(listDto);
+        return Res<AllAvailableAppointmentsDto>.Success(result);
     }
 }

@@ -15,15 +15,7 @@ public class ShowSlotsHandler : IRqtHandler<ShowSlotRqt, SlotDto>
 
     public async Task<Res<SlotDto>> Handle(ShowSlotRqt rqt)
     {
-        try
-        {
-            SlotDto slotDto = await repo.GetById(rqt.Id);
-            return  Res<SlotDto>.Success(slotDto);
-        }
-        catch
-        {
-            return Res<SlotDto>.InternalError();
-        }
-
+        SlotDto slotDto = await repo.GetById(rqt.Id);
+        return  Res<SlotDto>.Success(slotDto);
     }
 }
