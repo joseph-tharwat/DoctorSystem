@@ -5,7 +5,7 @@ namespace DoctorSystem.AppointmentBooking.Internals.Api.Dtos;
 public class AvailableAppointmentDto:IRes
 {
     public Guid SlotId { get; }
-    public DateTime Date { get; set; }
+    public DateTime Date { get; }
     
     public AvailableAppointmentDto(Guid slotId, DateTime date)
     {

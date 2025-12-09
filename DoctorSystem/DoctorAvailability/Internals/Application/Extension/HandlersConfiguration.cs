@@ -8,12 +8,11 @@ namespace DoctorSystem.DoctorAvailability.Internals.Application.Extension
         {
             services.Scan(scan =>
             {
-                scan.FromAssemblies(typeof(ICmdHandler<>).Assembly)
+                scan.FromAssemblies(typeof(ICmdHandler<>).Assembly, typeof(IRqtHandler<,>).Assembly)
                 .AddClasses(classes => classes.AssignableTo(typeof(ICmdHandler<>)))
                 .AsImplementedInterfaces()
                 .WithScopedLifetime()
 
-                .FromAssemblies(typeof(IRqtHandler<,>).Assembly)
                 .AddClasses(classes => classes.AssignableTo(typeof(IRqtHandler<,>)))
                 .AsImplementedInterfaces()
                 .WithScopedLifetime();

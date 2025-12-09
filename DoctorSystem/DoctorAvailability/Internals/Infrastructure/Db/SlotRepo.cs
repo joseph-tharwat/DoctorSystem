@@ -39,4 +39,19 @@ public class SlotRepo : ISlotRepo
     {
         return await dbContext.Slots.Where(s => s.IsReserved == false).Select(Mapper.SlotToSlotExt()).ToListAsync();
     }
+
+    public async Task<bool> IsExist(Guid id)
+    {
+       return await dbContext.Slots.AnyAsync(s=>s.Id==id);
+    }
+
+    public async Task<Slot> GetSlotById(Guid id)
+    {
+        return await dbContext.Slots.Where(s => s.Id == id).FirstOrDefaultAsync();
+    }
+
+    public async Task<bool> IsAvailable(Guid id)
+    {
+        return await dbContext.Slots.AnyAsync(s => s.Id == id && s.IsReserved == false);
+    }
 }

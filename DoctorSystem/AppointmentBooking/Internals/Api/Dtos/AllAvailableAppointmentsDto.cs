@@ -4,7 +4,7 @@ namespace DoctorSystem.AppointmentBooking.Internals.Api.Dtos
 {
     public class AllAvailableAppointmentsDto:IRes
     {
-        public List<AvailableAppointmentDto> List { get; set; }
+        public List<AvailableAppointmentDto> List { get; }
         public AllAvailableAppointmentsDto(List<AvailableAppointmentDto> list)
         {
             List= list;

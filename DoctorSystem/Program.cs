@@ -1,5 +1,4 @@
-using DoctorSystem.AppointmentBooking.Internals.Application;
-using DoctorSystem.AppointmentBooking.Internals.Infrastructure;
+using DoctorSystem.AppointmentBooking.Internals.Infrastructure.Extension;
 using DoctorSystem.DoctorAvailability.Internals.Application.Extension;
 using DoctorSystem.DoctorAvailability.Internals.Infrastructure.Extension;
 
@@ -8,11 +7,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.InjectHandlers();
-builder.Services.InjectDbContextSqlServer(builder.Configuration);
-builder.Services.InjectSlotFacade();
-builder.Services.InjectAvailabilityRepos();
 
-builder.Services.AddScoped<IAppointmentGetway, AppointmentGetway>();
+builder.Services.InjectAvailabilityDbContextSqlServer(builder.Configuration);
+builder.Services.InjectAvailabilityRepos();
+builder.Services.InjectSlotFacade();
+
+builder.Services.InjectAppointmentDbContextSqlServer(builder.Configuration);
+builder.Services.InjectAppointmentRepos();
+builder.Services.InjectAppointmentGetway();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

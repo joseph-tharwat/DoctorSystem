@@ -1,4 +1,5 @@
 ﻿using DoctorSystem.AppointmentBooking.Internals.Api.Dtos;
+using DoctorSystem.AppointmentBooking.Internals.Domain;
 using DoctorSystem.DoctorAvailability.Shared;
 using DoctorSystem.Shared.Interfaces;
 using DoctorSystem.Shared.Result;
@@ -15,9 +16,21 @@ public class GtetAvailableAppointmentsHandler : IRqtHandler<GetAvailableAppointm
     }
     public async Task<Res<AllAvailableAppointmentsDto>> Handle(GetAvailableAppointmentsRqt rqt)
     {
-        List<SlotExt> appintmentsExt = await appointmentGetway.GetAvailableAppointments();
-        List<AvailableAppointmentDto> listDto = appintmentsExt.Select(Mapper.SlotExtToAvailableAppointmentDto().Compile()).ToList();
-        AllAvailableAppointmentsDto result = new AllAvailableAppointmentsDto(listDto);
-        return Res<AllAvailableAppointmentsDto>.Success(result);
+        try
+        {
+            List<SlotExt> appintmentsExt = await appointmentGetway.GetAvailableAppointments();
+            if(appintmentsExt.Count==0)
+            {
+                return Res<AllAvailableAppointmentsDto>.Failure(ErrorNotes.NoAvailableAppointmentsFound);
+            }
+            List<AvailableAppointmentDto> listDto = appintmentsExt.Select(Mapper.SlotExtToAvailableAppointmentDto().Compile()).ToList();
+            AllAvailableAppointmentsDto result = new AllAvailableAppointmentsDto(listDto);
+            return Res<AllAvailableAppointmentsDto>.Success(result);
+        }
+        catch
+        {
+            return Res<AllAvailableAppointmentsDto>.InternalError();
+        }
+        
     }
 }

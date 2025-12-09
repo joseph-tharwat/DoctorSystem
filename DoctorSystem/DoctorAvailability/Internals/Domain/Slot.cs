@@ -25,4 +25,14 @@ public class Slot
         }
         return Res<Slot>.Success(new Slot(date));
     }
+
+    public Res Reserve()
+    {
+        if (IsReserved)
+            return Res.Failure(ErrorNotes.AlreadyReserved);
+
+        IsReserved = true;
+        return Res.Success();
+
+    }
 }
