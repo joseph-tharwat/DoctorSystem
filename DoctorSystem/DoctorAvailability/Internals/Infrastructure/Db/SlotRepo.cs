@@ -31,7 +31,7 @@ public class SlotRepo : ISlotRepo
 
     public async Task<AllSlotsDto> GetSlots()
     {
-        List<SlotDto> list = await dbContext.Slots.Where(s => s.IsReserved == false).Select(Mapper.SlotToSlotDto()).ToListAsync();
+        List<SlotDto> list = await dbContext.Slots.Select(Mapper.SlotToSlotDto()).ToListAsync();
         return new AllSlotsDto(list);
     }
 

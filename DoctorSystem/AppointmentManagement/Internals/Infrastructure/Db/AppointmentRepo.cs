@@ -1,5 +1,6 @@
 ﻿using DoctorSystem.AppointmentBooking.Internals.Application;
 using DoctorSystem.AppointmentBooking.Internals.Domain;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace DoctorSystem.AppointmentBooking.Internals.Infrastructure.Db;
@@ -38,5 +39,10 @@ public class AppointmentRepo : IAppointmentRepo
     public async Task SaveChanges()
     {
         await dbContext.SaveChangesAsync();
+    }
+
+    public async Task<Appointment> GetAppointmentById(Guid id)
+    {
+        return await dbContext.Appointments.FirstOrDefaultAsync(a => a.Id == id);
     }
 }

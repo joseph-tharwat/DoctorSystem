@@ -9,4 +9,5 @@ public interface IAppointmentRepo
     public Task BeginTransaction();
     public Task CommitTransaction();
     public Task RollBackTransaction();
+    Task<Appointment> GetAppointmentById(Guid id);
 }
