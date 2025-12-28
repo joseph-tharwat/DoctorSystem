@@ -20,7 +20,7 @@ public class ShowAllSlotsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Slots()
     {
-        Res<AllSlotsDto> result = await handler.Handle(null);
+        Res<AllSlotsDto> result = await handler.Handle(new ShowAllSlotsRqt());
         return StatusCode(result.ToStatusCode(), result);
     }
 }

@@ -19,7 +19,7 @@ public class GetAvailableAppointmentsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> AvailableAppointments()
     {
-        Res<AllAvailableAppointmentsDto> result = await handler.Handle(null);
+        Res<AllAvailableAppointmentsDto> result = await handler.Handle(new GetAvailableAppointmentsRqt());//no object needed in this request
         return StatusCode(result.ToStatusCode(), result);
     }
 }

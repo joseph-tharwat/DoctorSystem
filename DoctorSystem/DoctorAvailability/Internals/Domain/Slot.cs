@@ -21,7 +21,7 @@ public class Slot
     {
         if (date <= DateTime.Now)
         {
-            Res<Slot>.Failure(ErrorNotes.DateIsInThePast);
+            return Res<Slot>.Failure(ErrorNotes.DateIsInThePast);
         }
         return Res<Slot>.Success(new Slot(date));
     }

@@ -15,7 +15,7 @@ public class MarkAppointmentCompleteHandler : ICmdHandler<MarkAppointmentComplet
     }
     public async Task<Res> Handle(MarkAppointmentCompleteCmd cmd)
     {
-        Appointment appointment = await repo.GetAppointmentById(cmd.AppointmentId);
+        Appointment? appointment = await repo.GetAppointmentById(cmd.AppointmentId);
         if(appointment == null)
         {
             return Res.Failure(ErrorNotes.InvalidAppointmentId);

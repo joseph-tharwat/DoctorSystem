@@ -1,4 +1,5 @@
 ﻿using DoctorSystem.DoctorAvailability.Internals.Api.Dtos;
+using DoctorSystem.DoctorAvailability.Internals.Domain;
 using DoctorSystem.Shared.Interfaces;
 using DoctorSystem.Shared.Result;
 
@@ -15,7 +16,11 @@ public class ShowSlotsHandler : IRqtHandler<ShowSlotRqt, SlotDto>
 
     public async Task<Res<SlotDto>> Handle(ShowSlotRqt rqt)
     {
-        SlotDto slotDto = await repo.GetById(rqt.Id);
-        return  Res<SlotDto>.Success(slotDto);
+        SlotDto? slotDto = await repo.GetById(rqt.Id);
+        if (slotDto != null)
+        {
+            return Res<SlotDto>.Success(slotDto);
+        }
+        return Res<SlotDto>.Failure(ErrorNotes.NoSlotsFound);
     }
 }

@@ -38,7 +38,7 @@ public class BookAppointmentHandler : ICmdHandler<BookAppointmentCmd>
         {
             await repo.BeginTransaction();
 
-            await repo.AddAppointment(appointmentResult.Data);
+            await repo.AddAppointment(appointmentResult.Data!);
             await repo.SaveChanges();
 
             Res reserveResult = await appointmentGetway.ReserveAppointment(cmd.slotId);
@@ -47,6 +47,9 @@ public class BookAppointmentHandler : ICmdHandler<BookAppointmentCmd>
                 await repo.RollBackTransaction();
                 return reserveResult;
             }
+
+            await repo.CommitTransaction();
+            return Res.Success();
         }
         catch
         {
@@ -54,7 +57,6 @@ public class BookAppointmentHandler : ICmdHandler<BookAppointmentCmd>
             return Res.InternalError();
         }
 
-        await repo.CommitTransaction();
-        return Res.Success();
+        
     }
 }

@@ -19,7 +19,7 @@ public class SlotRepo : ISlotRepo
         await dbContext.AddAsync(slot);
     }
 
-    public async Task<SlotDto> GetById(Guid id)
+    public async Task<SlotDto?> GetById(Guid id)
     {
          return await dbContext.Slots.Where(s => s.Id == id).Select(Mapper.SlotToSlotDto()).FirstOrDefaultAsync();  
     }
@@ -45,7 +45,7 @@ public class SlotRepo : ISlotRepo
        return await dbContext.Slots.AnyAsync(s=>s.Id==id);
     }
 
-    public async Task<Slot> GetSlotById(Guid id)
+    public async Task<Slot?> GetSlotById(Guid id)
     {
         return await dbContext.Slots.Where(s => s.Id == id).FirstOrDefaultAsync();
     }

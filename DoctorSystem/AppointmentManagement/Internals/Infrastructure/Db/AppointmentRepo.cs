@@ -8,11 +8,12 @@ namespace DoctorSystem.AppointmentBooking.Internals.Infrastructure.Db;
 public class AppointmentRepo : IAppointmentRepo
 {
     private readonly AppointmentDbContext dbContext;
-    private IDbContextTransaction transaction { get; set; }
+    private IDbContextTransaction? transaction { get; set; }
 
     public AppointmentRepo(AppointmentDbContext dbContext)
     {
         this.dbContext = dbContext;
+        transaction = null;
     }
     public async Task AddAppointment(Appointment appointment)
     {
@@ -26,14 +27,14 @@ public class AppointmentRepo : IAppointmentRepo
 
     public async Task CommitTransaction()
     {
-        await transaction.CommitAsync();
+        await transaction?.CommitAsync();
         transaction.Dispose();
     }
 
     public async Task RollBackTransaction()
     {
-        await transaction.RollbackAsync();
-        transaction.Dispose();  
+        await transaction?.RollbackAsync();
+        transaction?.Dispose();  
     }
 
     public async Task SaveChanges()
@@ -41,7 +42,7 @@ public class AppointmentRepo : IAppointmentRepo
         await dbContext.SaveChangesAsync();
     }
 
-    public async Task<Appointment> GetAppointmentById(Guid id)
+    public async Task<Appointment?> GetAppointmentById(Guid id)
     {
         return await dbContext.Appointments.FirstOrDefaultAsync(a => a.Id == id);
     }

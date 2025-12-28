@@ -30,7 +30,7 @@ public class AvailabilityFacade:IAvailabilityFacade
 
     public async Task<Res> ReserveSlot(Guid id)
     {
-        Slot slot = await repo.GetSlotById(id);
+        Slot? slot = await repo.GetSlotById(id);
         if(slot == null)
         {
             return Res.Failure(ErrorNotes.SlotNotExist);
