@@ -6,8 +6,6 @@ public interface IAppointmentRepo
 {
     public Task AddAppointment(Appointment appointment);
     public Task SaveChanges();
-    public Task BeginTransaction();
-    public Task CommitTransaction();
-    public Task RollBackTransaction();
+    public Task DeleteAppointment(Appointment appointment);
     Task<Appointment?> GetAppointmentById(Guid id);
 }

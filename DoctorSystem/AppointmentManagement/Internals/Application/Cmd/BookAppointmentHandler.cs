@@ -34,29 +34,26 @@ public class BookAppointmentHandler : ICmdHandler<BookAppointmentCmd>
             return Res.Failure(appointmentResult.ErrorNotes);
         }
 
+        await repo.AddAppointment(appointmentResult.Data!);
         try
         {
-            await repo.BeginTransaction();
-
-            await repo.AddAppointment(appointmentResult.Data!);
             await repo.SaveChanges();
 
             Res reserveResult = await appointmentGetway.ReserveAppointment(cmd.slotId);
             if (reserveResult.IsFailure)
             {
-                await repo.RollBackTransaction();
+                await repo.DeleteAppointment(appointmentResult.Data!);
+                await repo.SaveChanges();
                 return reserveResult;
             }
 
-            await repo.CommitTransaction();
             return Res.Success();
         }
         catch
         {
-            await repo.RollBackTransaction();
+            await repo.DeleteAppointment(appointmentResult.Data!);
+            await repo.SaveChanges();
             return Res.InternalError();
         }
-
-        
     }
 }
