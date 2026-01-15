@@ -1,4 +1,5 @@
 using DoctorSystem.AppointmentBooking.Internals.Infrastructure.Extension;
+using DoctorSystem.Auth.Internals.Infrastructure.Extensions;
 using DoctorSystem.DoctorAvailability.Internals.Application.Extension;
 using DoctorSystem.DoctorAvailability.Internals.Infrastructure.Extension;
 using DoctorSystem.Shared;
@@ -17,6 +18,9 @@ builder.Services.InjectSlotFacade();
 builder.Services.InjectAppointmentDbContextSqlServer(builder.Configuration);
 builder.Services.InjectAppointmentRepos();
 builder.Services.InjectAppointmentGetway();
+
+builder.Services.InjectAuthDbContextSqlServer(builder.Configuration);
+
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
