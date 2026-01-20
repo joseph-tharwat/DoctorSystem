@@ -25,6 +25,7 @@
     <Folder Include="AppointmentManagement\Shared\" />
     <Folder Include="Auth\Internals\Infrastructure\Db\Migrations\" />
     <Folder Include="DoctorAvailability\Internals\Infrastructure\Db\Migrations\" />
+    <Folder Include="PatientManagement\Internals\Infrastructure\Db\Migrations\" />
     <Folder Include="PatientManagement\Shared\" />
   </ItemGroup>
 

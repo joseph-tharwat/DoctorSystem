@@ -2,6 +2,7 @@ using DoctorSystem.AppointmentBooking.Internals.Infrastructure.Extension;
 using DoctorSystem.Auth.Internals.Infrastructure.Extensions;
 using DoctorSystem.DoctorAvailability.Internals.Application.Extension;
 using DoctorSystem.DoctorAvailability.Internals.Infrastructure.Extension;
+using DoctorSystem.PatientManagement.Internals.Infrastructure.Extensions;
 using DoctorSystem.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,7 @@ builder.Services.InjectAppointmentGetway();
 
 builder.Services.InjectAuthDbContextSqlServer(builder.Configuration);
 
+builder.Services.InjectPatientDbContextSqlServer(builder.Configuration);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
