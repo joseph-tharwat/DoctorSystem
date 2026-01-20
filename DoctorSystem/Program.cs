@@ -21,8 +21,10 @@ builder.Services.InjectAppointmentRepos();
 builder.Services.InjectAppointmentGetway();
 
 builder.Services.InjectAuthDbContextSqlServer(builder.Configuration);
+builder.Services.InjectAuthFacade();
 
 builder.Services.InjectPatientDbContextSqlServer(builder.Configuration);
+builder.Services.InjectPatientGetway();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

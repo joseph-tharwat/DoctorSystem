@@ -35,12 +35,29 @@ public class AuthFacade : IAuthFacade
         if (!roleResult.Succeeded)
         {
             await userManager.DeleteAsync(user);
-            return Res<string>.Failure(new ErrorNote(string.Join(",", roleResult.Errors.Select(e=>e.Description)) , ErrorType.Conflict));
+            return Res<string>.InternalError();
+            //the errors need to be logged
+            //return Res<string>.Failure(new ErrorNote(string.Join(",", roleResult.Errors.Select(e=>e.Description)) , ErrorType.Conflict));
         }
 
         return Res<string>.Success(user.Id);
     }
 
+    public async Task<Res> DeleteUser(string id)
+    {
+        IdentityUser? user = await userManager.FindByIdAsync(id);
+        if(user == null)
+        {
+            return Res.Failure(ErrorNotes.UserNotExist);
+        }
+
+        var deleteResult = await userManager.DeleteAsync(user);
+        if(!deleteResult.Succeeded)
+        {
+            Res.InternalError();
+        }
+        return Res.Success();
+    }
 
     public void Login()
     {

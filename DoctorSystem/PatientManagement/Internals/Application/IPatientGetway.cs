@@ -7,5 +7,5 @@ public interface IPatientGetway
 {
     //return id of the created user
     public Task<Res<string>> CreateUser(string username, string email, string password);
-    public Task DeleteUser(string data);
+    public Task<Res> DeleteUser(string id);
 }
