@@ -20,8 +20,14 @@ public class CreatePatientHandler : ICmdHandler<CreatePatientCmd>
             return creationResult;
         }
 
-        Res<Patient> patient = Patient.Create(new Guid(), cmd.Username, cmd.Age);
+        Res<Patient> patientResult = Patient.Create(Guid.Parse(creationResult.Data!), cmd.Username, cmd.Age);
+        if (patientResult.IsFailure)
+        {
+            await getway.DeleteUser(creationResult.Data!);
+        }
 
+        //presist the new patient
+        
         throw new NotImplementedException();
     }
 }

@@ -5,6 +5,7 @@ namespace DoctorSystem.PatientManagement.Internals.Application;
 
 public interface PatientGetway
 {
+    //return id of the created user
     public Task<Res<string>> CreateUser(string username, string email, string password);
-
+    public Task DeleteUser(string data);
 }
