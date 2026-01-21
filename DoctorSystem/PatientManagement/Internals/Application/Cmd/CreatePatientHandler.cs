@@ -24,14 +24,23 @@ public class CreatePatientHandler : ICmdHandler<CreatePatientCmd>
             return creationResult;
         }
 
-        Res<Patient> patientResult = Patient.Create(Guid.Parse(creationResult.Data!), cmd.Username, cmd.Age);
-        if (patientResult.IsFailure)
+        try
+        {
+            Res<Patient> patientResult = Patient.Create(Guid.Parse(creationResult.Data!), cmd.Username, cmd.Age);
+            if (patientResult.IsFailure)
+            {
+                await getway.DeleteUser(creationResult.Data!);
+                return Res.Failure(patientResult.ErrorNotes);
+            }
+            await dbContext.AddAsync(patientResult.Data!);
+            await dbContext.SaveChangesAsync();
+        }
+        catch 
         {
             await getway.DeleteUser(creationResult.Data!);
+            return Res.InternalError();
         }
-        
-        await dbContext.AddAsync(patientResult.Data!);
-        await dbContext.SaveChangesAsync();
-        return Res.Success(); 
+
+        return Res.Success();
     }
 }
