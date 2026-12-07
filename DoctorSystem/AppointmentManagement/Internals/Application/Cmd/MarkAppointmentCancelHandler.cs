@@ -13,7 +13,7 @@ public class MarkAppointmentCancelHandler : ICmdHandler<MarkAppointmentCancelCmd
     {
         this.repo = repo;
     }
-    public async Task<Res> Handle(MarkAppointmentCancelCmd cmd)
+    public async Task<Res> Handle(MarkAppointmentCancelCmd cmd, CancellationToken cancellationToken = default)
     {
         Appointment? appointment = await repo.GetAppointmentById(cmd.AppointmentId);
         if(appointment == null)

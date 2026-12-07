@@ -19,10 +19,10 @@ public class CreatePatientController : ControllerBase
     }
 
     [HttpPost("Patient")]
-    public async Task<IActionResult> Create(CreatePatientDto patientDto)
+    public async Task<IActionResult> Create(CreatePatientDto patientDto, CancellationToken cancellationToken)
     {
         CreatePatientCmd cmd = Mapper.ToCreatePatientCmd(patientDto);
-        Res res = await handler.Handle(cmd);
+        Res res = await handler.Handle(cmd, cancellationToken);
         return StatusCode(res.ToStatusCode(), res);
     }
 

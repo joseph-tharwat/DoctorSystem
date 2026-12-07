@@ -13,7 +13,7 @@ public class AddSlotHandler : ICmdHandler<AddSlotCmd>
         this.repo = repo;
     }
 
-    public async Task<Res> Handle(AddSlotCmd cmd)
+    public async Task<Res> Handle(AddSlotCmd cmd, CancellationToken cancellationToken = default)
     {
         Res<Slot> slot = Slot.Create(cmd.Date);
         if (slot.IsFailure)

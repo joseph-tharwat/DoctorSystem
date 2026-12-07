@@ -13,7 +13,7 @@ public class MarkAppointmentCompleteHandler : ICmdHandler<MarkAppointmentComplet
     {
         this.repo = repo;
     }
-    public async Task<Res> Handle(MarkAppointmentCompleteCmd cmd)
+    public async Task<Res> Handle(MarkAppointmentCompleteCmd cmd, CancellationToken cancellationToken = default)
     {
         Appointment? appointment = await repo.GetAppointmentById(cmd.AppointmentId);
         if(appointment == null)

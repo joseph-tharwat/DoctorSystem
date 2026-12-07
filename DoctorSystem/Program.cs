@@ -1,9 +1,11 @@
 using DoctorSystem.AppointmentBooking.Internals.Infrastructure.Extension;
+using DoctorSystem.Auth.Internals.Infrastructure.Db;
 using DoctorSystem.Auth.Internals.Infrastructure.Extensions;
 using DoctorSystem.DoctorAvailability.Internals.Application.Extension;
 using DoctorSystem.DoctorAvailability.Internals.Infrastructure.Extension;
 using DoctorSystem.PatientManagement.Internals.Infrastructure.Extensions;
 using DoctorSystem.Shared;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,7 +31,9 @@ builder.Services.InjectPatientGetway();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
+
+SeedingData.SeedDb(app);
 
 app.UseMiddleware<GlobalExceptionMiddleware>();
 

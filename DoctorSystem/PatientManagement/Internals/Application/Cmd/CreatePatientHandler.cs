@@ -16,7 +16,7 @@ public class CreatePatientHandler : ICmdHandler<CreatePatientCmd>
         this.dbContext = dbContext;
     }
 
-    public async Task<Res> Handle(CreatePatientCmd cmd)
+    public async Task<Res> Handle(CreatePatientCmd cmd, CancellationToken cancellationToken = default)
     {
         Res<string> creationResult = await getway.CreateUser(cmd.Username, cmd.Email, cmd.Password);
         if (creationResult.IsFailure)
@@ -32,12 +32,13 @@ public class CreatePatientHandler : ICmdHandler<CreatePatientCmd>
                 await getway.DeleteUser(creationResult.Data!);
                 return Res.Failure(patientResult.ErrorNotes);
             }
-            await dbContext.AddAsync(patientResult.Data!);
-            await dbContext.SaveChangesAsync();
+            await dbContext.AddAsync(patientResult.Data!, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
         }
-        catch 
+        catch(Exception e)
         {
-            await getway.DeleteUser(creationResult.Data!);
+            await getway.DeleteUser(creationResult.Data!);//Need rety mechanism
+            Console.WriteLine(e.Message);//logging
             return Res.InternalError();
         }
 

@@ -4,9 +4,9 @@ namespace DoctorSystem.PatientManagement.Internals.Domain;
 
 public class Patient
 {
-    public Guid Id { get; }
-    public string? Name { get; }
-    public int Age { get; }
+    public Guid Id { get; private set; }
+    public string? Name { get; private set; }
+    public int Age { get; private set; }
     private Patient()
     {
 

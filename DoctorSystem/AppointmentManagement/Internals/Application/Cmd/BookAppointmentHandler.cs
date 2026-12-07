@@ -14,7 +14,7 @@ public class BookAppointmentHandler : ICmdHandler<BookAppointmentCmd>
         this.appointmentGetway = appointmentGetway;
         this.repo = repo;
     }
-    public async Task<Res> Handle(BookAppointmentCmd cmd)
+    public async Task<Res> Handle(BookAppointmentCmd cmd, CancellationToken cancellationToken = default)
     {
         Res<bool> isPatientExestResult = await appointmentGetway.PatientIsExist(cmd.patientId);
         if (isPatientExestResult.IsFailure)
